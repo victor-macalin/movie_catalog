@@ -61,30 +61,29 @@ public class MovieService {
                 .orElseThrow(() -> new RuntimeException("filme não encontrado"));
         movieRepository.delete(movieModel);
     }
-
     //Filtragens por ano de lancamento
     public List<MovieDto> filterByDate(int dateLancamento) {
-        List<MovieModel> movieModelList = movieRepository.findAll();
-        return movieModelList.stream()
-                .filter(a -> a.getAnoLancamento() == dateLancamento)
+        List<MovieModel> movieModelList = movieRepository.findByAnoLancamento(dateLancamento);
+        return movieModelList
+                .stream()
                 .map(movieMapper::toDto)
                 .toList();
     }
 
     //Filtragem por genero
     public List<MovieDto> filterByGender(Generos genero) {
-        List<MovieModel> movieModelList = movieRepository.findAll();
-        return movieModelList.stream()
-                .filter(a -> a.getGeneros().equals(genero))
+        List<MovieModel> movieModelList = movieRepository.findByGeneros(genero);
+        return movieModelList
+                .stream()
                 .map(movieMapper::toDto)
                 .toList();
     }
 
     //Filtragem por titulo
     public List<MovieDto> filterBytitle(String titulo) {
-        List<MovieModel> movieModelList = movieRepository.findAll();
-        return movieModelList.stream()
-                .filter(a -> a.getTitulo().equals(titulo))
+        List<MovieModel> movieModelList = movieRepository.findByTituloContainingIgnoreCase(titulo);
+        return movieModelList
+                .stream()
                 .map(movieMapper::toDto)
                 .toList();
     }

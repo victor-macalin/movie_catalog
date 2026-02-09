@@ -3,7 +3,6 @@ package com.dev.victor.movie_catalog.controller;
 import com.dev.victor.movie_catalog.dto.MovieDto;
 import com.dev.victor.movie_catalog.model.genero.Generos;
 import com.dev.victor.movie_catalog.service.MovieService;
-import jakarta.persistence.GeneratedValue;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +11,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/movie")
+@RequestMapping("/movies")
 public class MovieController {
    private final MovieService movieService;
 
@@ -49,13 +48,13 @@ public class MovieController {
         return ResponseEntity.ok("Filme deletado com sucesso");
     }
 
-    @GetMapping("/filtrByYear/{anoLancamento}")
+    @GetMapping("/filterByYear/{anoLancamento}")
     public ResponseEntity<List<MovieDto>> filterByYear (@PathVariable int anoLancamento) {
        List<MovieDto> movieDtoYear = movieService.filterByDate(anoLancamento);
        return ResponseEntity.ok(movieDtoYear);
     }
-    @GetMapping("/filterByGender")
-    public ResponseEntity<List<MovieDto>> filterByGender(@RequestParam Generos genero) {
+    @GetMapping("/filterByGender/{genero}")
+    public ResponseEntity<List<MovieDto>> filterByGender(@PathVariable Generos genero) {
         List<MovieDto> movieDtoGender = movieService.filterByGender(genero);
         return ResponseEntity.ok(movieDtoGender);
     }
